@@ -1,0 +1,237 @@
+Option Explicit
+
+'===============================================================
+' DocxToExcel: read text from a .docx file into Excel
+'
+' Features:
+'   1. Opens a file picker each time (defaults to newline.docx)
+'   2. Reads word/document.xml inside the docx (a zip file)
+'   3. Paragraph ends <w:p> and soft line breaks <w:br> (Shift+Enter)
+'      are treated as row separators: one line = one row
+'   4. Page breaks <w:br w:type="page"> are REMOVED (no empty row)
+'   5. Writes each line to column A of the active sheet (skips blanks)
+'
+' Usage:
+'   1. In Excel press Alt+F11 to open the VBA editor
+'   2. Menu Insert > Module, then paste this code
+'   3. Press F5 to run DocxToExcel (or run the macro from Excel)
+'
+' Note: does not need Word, only Windows + Excel.
+'===============================================================
+
+' True = skip empty lines (e.g. caused by page breaks); False = keep all
+Public Const SkipEmptyLines As Boolean = True
+
+' reason why ExtractDocxText failed (for the error message)
+Private gLastError As String
+
+Public Sub DocxToExcel()
+    On Error GoTo MainErr
+
+    '---- 1. pick a docx file (default to newline.docx) ----
+    Dim sInitial As String
+    If Len(ThisWorkbook.Path) > 0 Then
+        If Len(Dir(ThisWorkbook.Path & "\newline.docx")) > 0 Then
+            sInitial = ThisWorkbook.Path & "\newline.docx"
+        ElseIf Len(Dir(ThisWorkbook.Path & "\*.docx")) > 0 Then
+            sInitial = ThisWorkbook.Path & "\*.docx"
+        End If
+    End If
+
+    ' use FileDialog because GetOpenFilename has no InitialFileName argument
+    ' 3 = msoFileDialogOpen
+    Dim fd As Object
+    Dim vFile As Variant
+    Set fd = Application.FileDialog(3)
+    With fd
+        .Title = "Select the docx file to convert"
+        .AllowMultiSelect = False
+        .Filters.Clear
+        .Filters.Add "Word files", "*.docx"
+        If Len(sInitial) > 0 Then .InitialFileName = sInitial
+        If .Show <> -1 Then Exit Sub            ' -1 = OK; otherwise Cancel
+        vFile = .SelectedItems(1)
+    End With
+
+    '---- 2. extract text from the docx (newlines become vbCr) ----
+    Dim sText As String
+    sText = ExtractDocxText(CStr(vFile))
+    If Len(sText) = 0 Then
+        MsgBox "Cannot read the file: " & gLastError, _
+               vbExclamation, "Docx to Excel"
+        Exit Sub
+    End If
+
+    '---- 3. write one line per row ----
+    Dim aLines() As String
+    aLines = Split(sText, vbCr)
+
+    Dim ws As Worksheet
+    Dim sCell As String
+    Dim i As Long, r As Long
+
+    Set ws = ActiveSheet
+    ws.Columns(1).ClearContents
+
+    r = 0
+    For i = 0 To UBound(aLines)
+        sCell = Trim(aLines(i))
+        If (Not SkipEmptyLines) Or Len(sCell) > 0 Then
+            r = r + 1
+            ws.Cells(r, 1).Value = sCell
+        End If
+    Next i
+
+    ws.Columns(1).AutoFit
+    ws.Range("A1").Select
+    MsgBox "Done. Wrote " & r & " rows to column A.", vbInformation, "Docx to Excel"
+    Exit Sub
+
+MainErr:
+    MsgBox "Error: " & Err.Description, vbCritical, "Docx to Excel"
+End Sub
+
+'===============================================================
+' Read word/document.xml from the docx and return its text.
+' Row separators are represented by vbCr:
+'   paragraph end <w:p>, soft line break <w:br>, line break <w:cr>
+' Page breaks <w:br w:type="page"> are removed (no separator).
+'===============================================================
+Private Function ExtractDocxText(sDocxPath As String) As String
+
+    Dim fso As Object
+    Dim sh As Object
+    Dim sTempDir As String
+    Dim sZipPath As String
+    Dim sTarget As String
+    Dim oWordF As Object
+    Dim oF As Object
+    Dim dom As Object
+    Dim ndRoot As Object
+    Dim sText As String
+    Dim i As Long
+
+    On Error GoTo ErrHandler
+
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set sh = CreateObject("Shell.Application")
+
+    ' create a temp folder to work in
+    sTempDir = fso.GetSpecialFolder(2) & "\DocxVBA_" & Replace(CStr(Now), ":", "") & "_" & CLng(Rnd * 10000)
+    If fso.FolderExists(sTempDir) Then fso.DeleteFolder sTempDir, True
+    fso.CreateFolder sTempDir
+
+    ' Shell can only browse a .zip as a folder, not a .docx,
+    ' so copy the docx to a temp .zip file first
+    sZipPath = sTempDir & "\doc.zip"
+    fso.CopyFile sDocxPath, sZipPath, True
+
+    ' use Shell.Application to open the "word" folder inside the zip
+    Set oWordF = sh.Namespace(CVar(sZipPath & "\word"))
+    If oWordF Is Nothing Then
+        gLastError = "cannot open the zip (word folder not found)"
+        GoTo Fail
+    End If
+
+    ' find document.xml
+    Set oF = oWordF.ParseName("document.xml")
+    If oF Is Nothing Then
+        gLastError = "document.xml not found inside the docx"
+        GoTo Fail
+    End If
+
+    ' copy it out to the temp folder (4=no progress, 16=Yes to All, 1024=no error UI)
+    sh.Namespace(CVar(sTempDir)).CopyHere oF, 4 + 16 + 1024
+
+    ' wait until the copy finishes (max ~300 sec; normally 1-2 rounds)
+    sTarget = sTempDir & "\document.xml"
+    For i = 1 To 300
+        If fso.FileExists(sTarget) Then Exit For
+        Application.Wait Now + TimeSerial(0, 0, 1)      ' wait about 1 second
+    Next i
+    If Not fso.FileExists(sTarget) Then
+        gLastError = "timed out while extracting document.xml"
+        GoTo Fail
+    End If
+
+    ' parse the XML with MSXML (handles the UTF-8 declaration itself)
+    Set dom = CreateObject("MSXML2.DOMDocument.6.0")
+    dom.async = False
+    dom.validateOnParse = False
+    If Not dom.Load(sTarget) Then
+        gLastError = "document.xml is not valid XML"
+        GoTo Fail
+    End If
+
+    ' walk the tree from the root <w:document> in document order
+    Set ndRoot = dom.documentElement
+    If ndRoot Is Nothing Then
+        gLastError = "document.xml is empty"
+        GoTo Fail
+    End If
+    sText = ""
+    WalkNode ndRoot, sText
+
+    fso.DeleteFolder sTempDir, True
+    ExtractDocxText = sText
+    Exit Function
+
+Fail:
+    On Error Resume Next
+    If Len(sTempDir) > 0 Then fso.DeleteFolder sTempDir, True
+    ExtractDocxText = ""
+    Exit Function
+
+ErrHandler:
+    On Error Resume Next
+    If Len(sTempDir) > 0 Then fso.DeleteFolder sTempDir, True
+    gLastError = "VBA error " & Err.Number & ": " & Err.Description
+    ExtractDocxText = ""
+End Function
+
+'===============================================================
+' Walk the XML element tree in document order, building text into sb.
+'   <w:t>                       plain text
+'   <w:tab>                     tab -> vbTab
+'   <w:br type="page">          page break -> removed (no new line)
+'   <w:br> soft break, <w:cr>   line separator -> vbCr
+'   <w:p>                       paragraph end -> add a vbCr
+'===============================================================
+Private Sub WalkNode(nd As Object, ByRef sb As String)
+    Dim ch As Object
+    Dim i As Long
+    Dim sName As String
+
+    If nd.nodeType <> 1 Then Exit Sub            ' element nodes only
+    sName = nd.baseName
+
+    Select Case sName
+        Case "t"
+            sb = sb & nd.Text
+        Case "tab"
+            sb = sb & vbTab
+        Case "br"
+            ' check the raw XML text for the page-break attribute
+            If InStr(1, nd.XML, "type=""page""", vbTextCompare) > 0 Then
+                ' page break: ignore it entirely
+            Else
+                ' soft line break (Shift+Enter): treat as a row separator
+                sb = sb & vbCr
+            End If
+        Case "cr"
+            sb = sb & vbCr
+        Case "p"
+            ' paragraph: process children first, add newline at the end
+        Case Else
+            ' other elements (w:r, w:pPr, ...): just process children
+    End Select
+
+    If nd.hasChildNodes Then
+        For i = 0 To nd.childNodes.Length - 1
+            Set ch = nd.childNodes.Item(i)
+            WalkNode ch, sb
+        Next i
+    End If
+
+    If sName = "p" Then sb = sb & vbCr           ' paragraph end = newline
+End Sub
