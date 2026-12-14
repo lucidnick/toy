@@ -249,6 +249,129 @@ curse+
 https://www.pathofexile.com/trade/search/Covens/H4sIAAAAAAAAA4WQ0YoCMQxF_-U-F7G142J_ZVmk24la6LRDmwrDbP9dRkXdB3fzlORyLrmZUdhyLTAz0sg-RRgUcjXb70Bo4qoXmM8ZPI0EA5dqZAgcfGDKN8n3MPDDGLzzvFqQ_Wa91apTEgJnGyrBzE2g92Ux7mEONhRq4s5SdCcb76jadVrK7YdWP1rL3VsLzvV_B6W6Tff3EV9PFYOPMLItu0fAW_T9y_zSOst0THn69UHrHJWS8rSyQw3EaEtdABloyD1tAQAA
 
 
+===
+layout and export html for me, chinese/english comparable table, should be pretty
+
+
+static strike by juggernaut
+
+Dominating Blow of Inspiring
+
+chains of command
+
+use penance mark? lv50 we can use hateful accuser to curse monster with penance
+penance only sustain 3 sec, create 2 per sec
+the 3sec refer to summoned phantasm, so it still good
+and use 1 curse slot
+still need writhing jar
+stranglegasp can annoit 4 passives but too expansive
+Terminus Est/Rebuke of the Vaal -> Paradoxica(choas) -> Voidforge
+foulborn Severed in Sleep, evny not work for ag, why use it lol
+United in Dream
+Gravebind
+Mask of the Stitched Demon
+Gruthkul's Pelt
+Doppelgänger Guise
+necromancer
+replenishing remedies, 3 sec around 4.6 recharge
+use recharge god should note recently not work, after use jar
+soul tether works with necromancer's bone barrier
+
+pRAW Necromancer
+best for 1d budget, high single target and tanky
+needs transfigured gem, cheap ghastly eye jewels with poison chance, basic life res gear
+can clear all 4 voidstones
+unnatural strength converts minion damage to chaos and applies wither on hit
+ranged weapons auto target from offscreen while you focus on dodging
+layers block cap, armour, es, and minions distract enemies
+keeps rare chest for life armour es, caps block with bone offering
+entry gear: United in Dream, 5link or corrupted 6link chest, life res rares under 1d
+setup: cast bladefall or bladefall of trarthus for lingering blades, cast animate weapon of ranged arms
+scales up to 100d, hits dot cap comfortably
+downside is summoning weapons with bladefall at start of maps
+
+改一下輸出方式，同一段話改成短語輸出重點整理 english就好，範本
+Chains of Command
+vs pRAW at 1d: pRAW much tankier and more reliable
+chest has low personal defenses, squishy early on
+bossing is clunky on low budget, relies on writhing jar worms
+if animated guardian dies, map fails
+0 button walking simulator, weapons summon on kill, good for afk blight
+setup: equip chains of command chest, gear ag with Terminus Est or Rebuke of the Vaal
+scales higher at 100d plus, becomes immortal with aegis aurora and voidforge, afks simulacrum
+pick only if you hate summon buttons and want to farm afk blight until aegis aurora and voidforge
+
+RF Chieftain
+scales off life, regen, fire res, caps 90 max res easily, explodes packs
+downside is slow boss dps, relies on fire trap
+
+Bleed Retaliation Gladiator
+uses Jack the Axe and Azadi Crest or recover on block shield
+caps block easily, melts enemies with bleed
+downside is clunky pacing, depends on blocking first
+
+Dealing with Hexproof enemies in PoE
+not completely helpless, hexproof only ignores hex effects, not marks or curse-state triggers
+direct bypass via "your hexes can affect hexproof enemies" mod
+gear & gems: link Hexpass Support, equip Cospri's Will body armour, or summon Perfect Blasphemer spectre
+ascendancy: Occultist's Unholy Authority node bypasses hexproof completely
+use Marks instead (e.g., Sniper's Mark, Assassin's Mark), hexproof does not block marks
+curse-state triggers still work, hex icon applies with zero effect, still triggers Profane Bloom explosions or "against cursed enemies" mods
+watch out for "Monsters are Immune to Curses" map mod, blocks both hexes and marks, requires rerolling map or using exposure/penetration instead
+
+Static Strike: Triple Curse vs Single Mark + 50% Invert
+winner: Assassin's Mark + 50% Invert (35% Inverted Resistance Support + 15% Elemental Mastery), way smoother for mapping and ignores hexproof completely
+hexproof handling: Assassin's Mark is a mark (not blocked by hexproof) and inversion happens on hit, zero extra bypass gear or gems needed
+triple curse drawbacks: Ele Weakness + Conductivity get totally bricked by hexproof unless you sacrifice a link for Hexpass or wear Cospri's Will
+gear & passive cost: invert only takes 1 support gem slot + 1 mastery point; triple curse forces +2 curse limit (wastes anoint, chest mod, or ring slots)
+high-res map mods: invert scales harder against +ele res map mods and tanky rares (turns +75% res into -75% res), whereas curses get heavily mitigated
+single-target ceiling: triple curse wins on zero-mod pinnacle bosses because you keep a pure damage support gem, but loses consistency in juiced maps
+mandatory invert rules: drop all Exposure and resistance reduction (they calculate before inversion and ruin the negative flip), stack Lightning Penetration instead (applies after inversion)
+static strike synergy: rapid automatic beam hits normalize the 50% invert RNG fast, zero clunky downtime
+
+Tavukai Popcorn SRS (Minion Instability)
+but finally found 3 hex are too complex, because i want hexpass & blasphemy
+core mechanic: amulet drains 20% minion life/sec as chaos, triggering Minion Instability fire explosions
+skill gem: Summon Raging Spirit of Enormity (fewer spirits, massive base life, guaranteed crits)
+your item (1d): corrupted, high chaos res roll (+16%), already anointed Whispers of Doom (+1 curse)
+ascendancies: Necromancer (tanky/block/cast speed) or Elementalist/Chieftain (big ignite scaling)
+3rd curse choice: Punishment (more damage on low life) for DPS, Enfeeble or Temporal Chains for defense
+Hexpass support: skip normally (150% cost multiplier, 30% less AoE, socket starved); use only if lacking crit immunity for T17s/hexproof maps
+helmet setup (Arcanist Brand + 3 curses): 32 mana upfront + ~118 mana over 3s (~150 total mana per full cycle)
+brand duration: lasts 5s unattached, 3s attached (triggers 1 curse/sec in socket order), curses linger 11.8s (~14.8s total single-target coverage)
+curse AoE: still casts as circular AoE centered on attached enemy, but has 30% less AoE from Arcanist Brand; jumps to nearby mobs on kill
+
+
+hexpass enfeeble blasphemy
+reap
+
+https://poe.ninja/poe1/builds/covens/character/edenscence-4608/Edent_joins_the_covens
+Edent_joins_the_covens
+https://pobb.in/ag-PJOlXOaCY
+Increased Area of Effect +Arrogance +Eldritch Blasphemy+Hexpass +Enfeeble +Frostbite
+Impresence Onyx Amulet
+https://www.pathofexile.com/trade/search/Covens/H4sIAAAAAAAAA22MTQrCMBgFryJvHcQkTbTZuXTlAaRIrJ8YaNPQpNBSc3epP-DC7ZuZNyMmm4YIM6MLyXUeBpHqobeXhpAZvG0JBoc29BTJ1wSGNIVlO_ppXO3boaEE9jqKMKf5i62_guHmmkT9G7grDGgMjatdWi_BWemSlxtdIrO_nAsppdoprX8MX9-t_wiiVAXneluIhxBKKuQqV_kJJUp0hNgAAAA
+
+低造價拓荒/過渡：末日厄運（Impending Doom） 僅需約 5 顆神聖石（5d）就能順刷地圖；女巫練等則推薦使用 末日烙印（Armageddon Brand） 或 閃現/鏡像射擊（BAMA）。
+
+舊強勢流派補充：Luminary 依然強勢（預計 3.31 大改）；力量疊加酋長正火（Str-stack Chieftain RF） 與 Reliquerian 盾牌碎裂 也是社群點名的強力玩法。
+https://poe.ninja/poe1/builds/covens/character/Setebos2016-1091/NoMoreWarmHugs?timemachine=day-4
+https://poe.ninja/poe1/builds/covens/character/pand0rasb0x-1531/MollyWoppersLOL
+https://poe.ninja/poe1/builds/covens?allgems=Destructive+Link&items=Augyre%2CThe+Hand+of+Phrecia%2CBubonic+Trail%2CAegis+Aurora%2C!Mageblood%2C!Foulborn+Mageblood%2C!Forbidden+Flame&timemachine=day-4&passiveids=6538&min-ehp=100000&heatmap=true
+https://pobb.in/9DhjgwmzaiH1 https://poe.ninja/poe1/builds/covens/character/shnurr214-0798/DayTwoRerollRedBaron?timemachine=day-4 突然發現還是有點貴
+https://poe.ninja/poe1/builds/covens/character/Palodinka-7952/PETLYANASHEYI?timemachine=day-4
+https://poe.ninja/poe1/builds/covens/character/iPOLVORON-7829/eggPOLVORON?timemachine=day-4 這個看起來好，改改看
+https://pobb.in/oJDaaBiaG3H- mod瞜
+頭 有個便宜的70c
+https://www.pathofexile.com/trade/search/Covens/H4sIAAAAAAAAA42Sy27DIBBFf6WaTTdWBGPwg222_YMqsqg9UZHwQwaqVpb_vaJJm0fjOGxAA5y5d2YmcF774EBN0A_e9B0ocFSHUb9ZgjkB_zUQKHgx9fuze9qasbbkIfn550C9Tr8vdNdAAntjPY2HC9OAgsFRaPrNYat877WtyFJLXTyN5IzzuqsJEmiMi1kbUH4MlMCHtoGistZ0oLJinpMj1LSDNbXxm6iiEpxxIWSJ2SoE2QlCnxcQxmWGnAlchXCGS5Q0zVGiQJGvUtJsUQoiY5iXKNYhi0pQco48lxlb97MIEUwiS3NRyIfs7CLmOA51Hzp_ayAue8cxK5GXUhZwTRTzec69to6WBgDTnJeMFelDkN2_AszX7h4xclmqO0ayO0auO79o5BbkhpEY-1M6gR7bPozVWeTsSO7UvbyY4_oGjbNQnBAEAAA
+廣泛的找 發現剛剛那個頭還是划算
+https://www.pathofexile.com/trade/search/Covens/H4sIAAAAAAAAA42T7W6DIBSG7-X8Ng0cQSu3sjSG6elGgh8BXNoY7n2xNmtda61_JIBPntcXRvBBh8GDGqHrg-laUOCpGpz-tAQxuax7UB8jhHNPoEC3NSRwNDaQmxdMDQp6T0Pd7eZXGbqgbUmWGmqnkSNvfNBtRZBAbfxEr0EFN1ACP9oONBk0pgWV7WNMrlDT9NZUJuwmi1JwxoWQBWabEGQ3CJ0WEMZlhpwJ3IRwhmuUNM1RokCRb1LSbFUFkTHMCxTbkFUTlJwjz2XGtvOsQgSTyNJc7OVbcQ4T5nocqm5ow7MDseyOY1YgL6Tcw0Phq31jmvOCsX367JvDQ7z43_0dzeWPeKl5jz9q62m11xfej5AnQaa5P9MRtGu6wZV3M3dD8rduGIsxJpfMK7srHeirc-fFhZ_5u2-yDQWYEU7Xa4zemWq21SdQiBin5xdox0qUSwQAAA
+身體
+https://www.pathofexile.com/trade/search/Covens/H4sIAAAAAAAAA62T62rEIBCF32V-h2UcNbdXKUuwybQIuRFN2RJ895KmsGl2s9lC_aN4-eZ4PE7gvPGjg3yCrve2ayEHx-U4mNeaIUTf6w7ylwn8Z8-Qg2kriODN1p6HZcFWkEPveKy609IVvvOmLrjmhtt5NLCzzpu2ZIjgw9QjzxUb20IuRYigsm4uWEHuh5FD9ABqW891bd95gf0-uYULDA9hjWnNIYTEFWKbvral9afZl0KkKWIiFKWHkOTK4MuaoVATykSl-lgI7kEEahSolVTHlsR7EEmpViJD8Sdbt7cROiaBig4h8a4lUiakSZFKDiFS_IOvKg3hPGN-Il52Y-vvhXzz-gmSyDSJJ2TuJYi0RJmQeo5xvnmI8IzsTVYozmbdOr35i7vRUCQTkSGm8t6Ze7LOKx0TmKHpxqFYzayG7K6_BDGEEIEfTMU72_vBlkspc4GciMLcvgCDp7ExygQAAA
+
+
+
+
 
 
 
